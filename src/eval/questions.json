@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is retrieval-augmented generation and why is it used?",
+    "ground_truth": "Retrieval-augmented generation (RAG) combines a retriever, which fetches relevant passages from an external knowledge source, with a generator (an LLM) that conditions its output on those passages. It's used to ground answers in up-to-date or domain-specific information without retraining the model, and to reduce hallucination by giving the model source material to cite."
+  },
+  {
+    "question": "How does an agentic system decide when to call a tool versus answer directly?",
+    "ground_truth": "An agentic system typically uses the LLM itself to inspect the user's request and the available tool descriptions, then decides whether the request can be answered from its own knowledge/conversation context or requires calling a tool (e.g. retrieval, web search, code execution) to get information or take an action it doesn't already have."
+  },
+  {
+    "question": "What is the difference between LoRA fine-tuning and full fine-tuning?",
+    "ground_truth": "Full fine-tuning updates all of a model's parameters on new data, which is expensive and requires storing a full copy of the weights per task. LoRA (Low-Rank Adaptation) freezes the original weights and injects small trainable low-rank matrices into specific layers, drastically reducing the number of trainable parameters and memory needed while still adapting model behavior."
+  },
+  {
+    "question": "Why might you choose RAG over fine-tuning for a knowledge-intensive task?",
+    "ground_truth": "RAG is preferable when the underlying knowledge changes frequently, needs to be traceable/citable, or when you want to avoid the cost and retraining overhead of fine-tuning. Fine-tuning is better suited for teaching a model a new skill, format, or style rather than injecting frequently-changing facts."
+  },
+  {
+    "question": "What role does chunk size play in retrieval quality?",
+    "ground_truth": "Chunk size controls the tradeoff between retrieval precision and context completeness: smaller chunks tend to produce more precise, targeted matches to a query but may lack surrounding context, while larger chunks preserve more context but can dilute the embedding's relevance signal and retrieve less precisely."
+  }
+]
